@@ -1,6 +1,6 @@
 # Justificação sem crença
 
-Modelos de linguagem e as margens do direito internacional.
+Inteligência artificial e as margens do direito internacional.
 Simpósio do NETI, Faculdade de Direito da Universidade de São Paulo, 26 de novembro de 2026.
 
 Dr. Henrique Marcos, Departamento de Fundamentos do Direito, Faculdade de Direito, Universidade de Maastricht.

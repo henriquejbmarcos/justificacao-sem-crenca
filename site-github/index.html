@@ -190,7 +190,7 @@ ol{margin:0;padding-left:1.1em;font-size:34px;font-weight:400;line-height:1.45}
 
 <div id="cover">
   <h1>Justificação sem crença</h1>
-  <div class="sub">Modelos de linguagem e as margens do direito internacional</div>
+  <div class="sub">Inteligência artificial e as margens do direito internacional</div>
   <div class="by"><span style="color:var(--white);font-size:clamp(15px,1.7vw,26px);display:block;margin-bottom:4px">Dr. Henrique Marcos</span>Faculdade de Direito · Universidade de Maastricht<br>Simpósio do NETI · Faculdade de Direito da USP · 26 de novembro de 2026</div>
 </div>
 
@@ -260,7 +260,7 @@ ol{margin:0;padding-left:1.1em;font-size:34px;font-weight:400;line-height:1.45}
     world.classList.toggle('anim', animate);
     const s = steps[i], shown = new Set(), all = overview || s.showAll;
     for (let k=0;k<=i;k++) (steps[k].show||[]).forEach(id=>shown.add(id));
-    rvEls.forEach(el => el.classList.toggle('off', !(all || shown.has(el.id) || el.querySelector('img'))));
+    rvEls.forEach(el => el.classList.toggle('off', !(all || shown.has(el.id))));
     const camId = overview ? 'all' : s.cam, r = rectOf(camId);
     if (animate) fly(r, overview?1:s.pad); else { place(r, overview?1:s.pad); cur=r; }
     const isAll = camId==='all';
