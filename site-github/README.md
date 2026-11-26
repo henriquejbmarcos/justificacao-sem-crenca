@@ -1,9 +1,10 @@
 # Justificação sem crença
 
 Inteligência artificial e as margens do direito internacional.
-XV Simpósio Brasileiro sobre Cortes e Tribunais Internacionais, UNASP, Campus Engenheiro Coelho, 26 de novembro de 2026.
+XV Simpósio Brasileiro sobre Cortes e Tribunais Internacionais, Faculdade de Direito da Universidade de São Paulo, 26 de novembro de 2026.
 
 Dr. Henrique Marcos, Departamento de Fundamentos do Direito, Faculdade de Direito, Universidade de Maastricht.
+Pesquisa financiada pela NWO (Veni, VI.Veni.251R.071).
 
 Abra `index.html` no navegador. Setas ou passador: avançar e voltar. O: mapa. F: tela cheia. 0 a 8: ir direto a cada parte.
 
