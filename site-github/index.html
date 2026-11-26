@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justificação sem crença</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap">
+<style>
+/* VOICE: sóbrio; uma ideia por parada.
+   IDEA: um mapa preto que a câmera percorre, como os mapas medievais da abertura.
+   PICTURE: as gravuras dos monstros e o mapa de Hereford; o resto é tipografia.
+   COLOUR and TYPE: preto puro, branco quebrado, cinza para o secundário; IBM Plex Sans.
+   LAYOUT: nove paradas em serpentina; setas avançam, O mostra o mapa inteiro. */
+:root{--black:#000;--white:#f2f0ec;--grey:#8a8a8a;--f:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--black);color:var(--white);font-family:var(--f)}
+#stage{position:fixed;inset:0;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:5600px;height:4600px;transform-origin:0 0;will-change:transform}
+#world.anim{transition:transform var(--dur,1.1s) cubic-bezier(.65,0,.35,1)}
+@media (prefers-reduced-motion:reduce){#world.anim{transition:none}}
+
+.frame{position:absolute;width:1600px;height:900px;box-sizing:border-box;padding:56px 64px;display:flex;flex-direction:column;gap:32px}
+.ov .frame{cursor:zoom-in}
+h2{font-weight:300;font-size:72px;line-height:1;margin:0}
+h2 .n{color:var(--grey)}
+.grid{flex:1;min-height:0;display:grid;gap:32px}
+.cell{display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0;min-height:0}
+.c{align-items:center;text-align:center}
+.w{font-weight:300;font-size:64px;line-height:1.05;margin:0;text-wrap:balance}
+.xl{font-weight:300;font-size:120px;line-height:1}
+.t{font-weight:300;font-size:40px;line-height:1.25;margin:0;text-wrap:balance}
+.s{font-size:22px;color:var(--grey);margin:0}
+.g{color:var(--grey)}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-height:0;height:100%}
+figure img{display:block;flex:1;min-height:0;width:100%;object-fit:contain;filter:grayscale(1) contrast(1.05)}
+figcaption{font-size:13px;color:var(--grey);text-align:right}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:100%}
+.list{display:flex;flex-direction:column;gap:10px;font-weight:300;font-size:44px}
+table{border-collapse:collapse;font-size:34px;font-weight:300;width:100%}
+th,td{padding:16px 18px;border-bottom:1px solid #333;text-align:center}
+th{font-weight:400;color:var(--grey);font-size:24px}
+td:first-child,th:first-child{text-align:left}
+ol{margin:0;padding-left:1.1em;font-size:34px;font-weight:300;line-height:1.45}
+.rv{transition:opacity .6s ease}
+.rv.off{opacity:0}
+@media (prefers-reduced-motion:reduce){.rv{transition:none}}
+
+#cover{position:fixed;left:0;right:0;top:0;padding:max(28px,env(safe-area-inset-top,0px)) 16px 0;text-align:center;pointer-events:none;transition:opacity .5s}
+#cover h1{font-weight:300;font-size:clamp(28px,4.2vw,62px);margin:0}
+#cover .sub{font-size:clamp(15px,1.7vw,26px);margin-top:10px;color:var(--grey);font-weight:300}
+#cover .by{font-size:clamp(11px,1.1vw,15px);line-height:1.5;color:var(--grey);margin-top:12px}
+#hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px max(10px,env(safe-area-inset-bottom,0px));font-size:12px;color:var(--grey);opacity:.15;transition:opacity .3s}
+#hud:hover,#hud:focus-within{opacity:1}
+#hud button{background:var(--black);color:var(--white);border:1px solid #333;font:inherit;padding:6px 10px;cursor:pointer}
+#hud button:focus-visible{outline:2px solid var(--white)}
+#where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ctrls{display:flex;gap:6px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world">
+
+  <!-- 0 · Abertura -->
+  <section class="frame" id="s0" style="left:200px;top:200px">
+    <h2>Os mapas</h2>
+    <div class="grid" style="grid-template-columns:520px 1fr;grid-template-rows:1.3fr 1fr 1fr">
+      <div class="cell rv" id="a0" style="grid-row:1/4"><figure><img src="img/mapa-hereford.jpg" alt="Mapa-múndi de Hereford, c. 1300"><figcaption>Mappa Mundi de Hereford, c. 1300 · domínio público</figcaption></figure></div>
+      <div class="cell rv" id="a1"><div class="trio"><figure><img src="img/ciopode.jpg" alt="Ciópode"></figure><figure><img src="img/um-olho.jpg" alt="Homem de um olho só"></figure><figure><img src="img/blemia.jpg" alt="Blêmia"></figure></div><p class="s" style="text-align:right;font-size:13px">Crônica de Nuremberg, 1493 · domínio público</p></div>
+      <div class="cell c rv" id="a2"><div class="xl">1492</div><p class="s">“O Almirante achou que mentiam.”</p></div>
+      <div class="cell c" style="grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:32px">
+        <div class="cell c rv" id="a3"><p class="w" style="font-size:52px">a margem de uma disciplina</p></div>
+        <div class="cell c rv" id="a4"><p class="w">monstro</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 · A pergunta -->
+  <section class="frame" id="s1" style="left:2000px;top:200px">
+    <h2>A pergunta</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr">
+      <div class="cell rv" id="b1"><p class="t" style="font-size:34px">Um Estado tem de repartir os benefícios da pesquisa com recursos genéticos marinhos do alto-mar?</p></div>
+      <div class="cell c rv" id="b2"><p class="w" style="font-size:52px">De quem são as afirmações que contam?</p></div>
+      <div class="cell c rv" id="b3"><p class="w">marcadores <span class="g">≠</span> critérios</p></div>
+      <div class="cell rv" id="b4"><div class="list" style="font-size:36px"><span>o idioma</span><span>as citações</span><span>a afiliação</span><span>a revista</span><span>a língua</span></div></div>
+      <div class="cell c rv" id="b5" style="grid-column:1/3"><p class="w">a outra margem</p></div>
+    </div>
+  </section>
+
+  <!-- 2 · Parte 1 -->
+  <section class="frame" id="s2" style="left:3800px;top:200px">
+    <h2><span class="n">1.</span> Justificação sem crença</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="cell rv" id="c1" style="grid-column:1/3"><p class="s" style="font-size:26px">S sabe que P se, e somente se,</p><div class="list" style="font-size:40px"><span>P é verdadeiro</span><span>S acredita que P</span><span>S está justificado em acreditar que P</span></div></div>
+      <div class="cell rv" id="c4" style="grid-row:1/3;grid-column:3"><figure><img src="img/papagaio.jpg" alt="Papagaio"><figcaption>Foto: Sue Corbisez, CC BY 3.0</figcaption></figure><p class="t" style="text-align:center">“Vermelho.”</p></div>
+      <div class="cell c rv" id="c2"><p class="t">um mundo de enunciados sem sujeito</p></div>
+      <div class="cell c rv" id="c3"><div class="xl" style="font-size:96px">Pedro</div></div>
+    </div>
+  </section>
+  <!-- the title line of Part 1 sits below the frame as its own stop -->
+  <section class="frame" id="s2b" style="left:3800px;top:1300px;height:500px;justify-content:center">
+    <div class="cell c rv" id="c5" style="height:100%"><p class="w">As afirmações do modelo podem estar justificadas.<br><span class="g">O modelo não as justifica.</span></p></div>
+  </section>
+
+  <!-- 3 · Parte 2 -->
+  <section class="frame" id="s3" style="left:2000px;top:1300px">
+    <h2><span class="n">2.</span> Condições de participação</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr">
+      <div class="cell rv" id="d1"><div class="list"><span><span class="g">I</span>&nbsp; dar e pedir razões</span><span><span class="g">II</span>&nbsp; poder ser sincero ou insincero</span></div></div>
+      <div class="cell c rv" id="d2"><p class="w" style="font-size:56px">“é vermelho” <span class="g">×</span> “é verde”</p><p class="s">Sellars · Brandom</p></div>
+      <div class="cell rv" id="d3" style="grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+        <div><p class="t" style="font-size:30px;font-weight:600">O mecanismo</p><p class="t" style="font-size:30px">Passos internos que funcionam como inferência: Dallas → Texas → Austin.</p></div>
+        <div><p class="t" style="font-size:30px;font-weight:600">A razão e a resposta</p><p class="t" style="font-size:30px">As razões dadas nem sempre produziram a resposta. E os humanos também racionalizam.</p></div>
+      </div>
+      <div class="cell c rv" id="d4"><p class="w" style="font-size:52px">Nada aconteceu com ninguém.</p></div>
+      <div class="cell c rv" id="d5"><p class="w" style="font-size:52px">Você está falando sério?</p></div>
+    </div>
+  </section>
+
+  <!-- 4 · Parte 3 -->
+  <section class="frame" id="s4" style="left:200px;top:1300px">
+    <h2><span class="n">3.</span> O sistema de crenças</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr">
+      <div class="cell rv" id="e1"><p class="t" style="font-size:34px">fontes · responsabilidade · Estado · personalidade · interpretação · <i>jus cogens</i></p></div>
+      <div class="cell c rv" id="e2"><p class="w" style="font-size:80px">socialização</p></div>
+      <div class="cell rv" id="e3" style="grid-column:1/3"><p class="t" style="font-size:32px">credenciais · profissão · nacionalidade · origem · reputação · formação · afiliação · repetição · notas de rodapé · citações entre pares · aptidões linguísticas</p><p class="s">d'Aspremont, <i>Epistemic Forces in International Law</i> (2015) 25</p></div>
+      <div class="cell c rv" id="e4"><p class="w" style="font-size:52px">Só se socializa quem é socializável.</p></div>
+      <div class="cell c rv" id="e5"><p class="w" style="font-size:52px">A máquina não pensa.<br><span class="g">O texto também não.</span></p></div>
+    </div>
+  </section>
+
+  <!-- 5 · Parte 4 -->
+  <section class="frame" id="s5" style="left:200px;top:2400px">
+    <h2><span class="n">4.</span> Marcadores sem critérios</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="cell c rv" id="f1"><p class="w" style="font-size:96px">crachá</p></div>
+      <div class="cell c rv" id="f2"><p class="w">chapéus e casacos</p><p class="s">Descartes, <i>Meditações</i>, II</p></div>
+      <div class="cell rv" id="f3" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;text-align:center">
+        <div><p class="s" style="font-size:26px">marcadores do texto</p><p class="t">idioma · citações</p></div>
+        <div><p class="s" style="font-size:26px">marcadores do autor</p><p class="t">nome · afiliação · timbre</p></div>
+      </div>
+      <div class="cell rv" id="f4" style="display:grid;grid-template-columns:auto auto;gap:14px 40px;align-content:center;font-size:38px;font-weight:300">
+        <span class="g">adotado em silêncio</span><span>lido</span><span class="g">declarado como IA</span><span>recusado</span><span class="g">escrito na margem</span><span>não lido</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Parte 4, a tabela e o monstro -->
+  <section class="frame" id="s6" style="left:2000px;top:2400px">
+    <h2 class="g" style="font-size:40px">4. Marcadores sem critérios</h2>
+    <div class="grid" style="grid-template-columns:1fr;grid-template-rows:1.6fr 0.8fr 1fr">
+      <div class="cell rv" id="g1"><table>
+        <thead><tr><th></th><th>As razões vêm de alguém que pode responder por elas</th><th>Exibe os marcadores</th><th>É recebido</th></tr></thead>
+        <tbody>
+        <tr><td>Pesquisador reconhecido</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+        <tr><td>Resposta de LLM adotada sem dizer</td><td>Não</td><td>Sim</td><td>Sim</td></tr>
+        <tr><td>Pesquisadora ou delegação excluída</td><td>Sim</td><td>Não</td><td>Não</td></tr>
+        </tbody></table></div>
+      <div class="cell rv" id="g2"><p class="s" style="font-size:26px">Estados · secretariados · comitês de tratados · CDI · cortes</p><p class="t" style="font-size:34px">“nunca é o Estado que age, e sim sempre um certo indivíduo” <span class="s">Kelsen</span></p></div>
+      <div class="cell c rv" id="g3"><p class="w" style="font-size:50px">Uma razão sem falante: <span class="g">uma resposta com a forma de uma justificação e ninguém que responda por ela.</span></p></div>
+    </div>
+  </section>
+
+  <!-- 7 · Parte 5 -->
+  <section class="frame" id="s7" style="left:3800px;top:2400px">
+    <h2><span class="n">5.</span> A outra margem</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="cell c rv" id="h1"><p class="w" style="font-size:80px">pedigree</p></div>
+      <div class="cell c rv" id="h2"><div class="xl" style="font-size:100px">1967</div><p class="s">“Quem pôs o governo maltês nessa proposta?”</p></div>
+      <div class="cell c rv" id="h3"><p class="w">eternos estudantes</p><p class="s">Anne Peters (2017)</p></div>
+      <div class="cell c rv" id="h4"><div class="xl" style="font-size:76px">10 de 10</div><p class="s">dos autores mais citados pela CIJ: homens de Estados ocidentais</p><div class="xl" style="font-size:76px;margin-top:12px">1 de 40</div><p class="s">do Sul Global · relator especial da CDI</p></div>
+      <div class="cell c rv" id="h5"><p class="t">treinado no que esses mecanismos produziram</p></div>
+      <div class="cell c rv" id="h6"><p class="w">escrever mal<br><span class="g">escrever bem</span></p></div>
+    </div>
+  </section>
+
+  <!-- 8 · Fechamento -->
+  <section class="frame" id="s8" style="left:3800px;top:3500px">
+    <h2>Fechamento</h2>
+    <div class="grid" style="grid-template-columns:480px 1fr;grid-template-rows:0.8fr 1.2fr">
+      <div class="cell rv" id="i1" style="grid-row:1/3"><figure><img src="img/blemia.jpg" alt="Blêmia"><figcaption>Crônica de Nuremberg, 1493 · domínio público</figcaption></figure></div>
+      <div class="cell c rv" id="i2"><p class="w" style="font-size:56px">Não tenho um critério para oferecer.</p></div>
+      <div class="cell rv" id="i3"><ol><li>Vocês têm um critério?</li><li>Quais marcadores vocês têm, e quais faltam?</li><li>Um texto escrito com um modelo e assinado por vocês é de vocês? E o do assistente, assinado pelo professor?</li><li>O que mudaria se revistas e cortes lessem além dos marcadores?</li></ol></div>
+    </div>
+  </section>
+
+</div></div>
+
+<div id="cover">
+  <h1>Justificação sem crença</h1>
+  <div class="sub">Modelos de linguagem e as margens do direito internacional</div>
+  <div class="by"><span style="color:var(--white);font-size:clamp(15px,1.7vw,26px);display:block;margin-bottom:4px">Dr. Henrique Marcos</span>Faculdade de Direito · Universidade de Maastricht<br>Simpósio do NETI · Faculdade de Direito da USP · 26 de novembro de 2026</div>
+</div>
+
+<nav id="hud" aria-label="Navegação">
+  <span id="where">Visão geral</span>
+  <div class="ctrls">
+    <button id="b-prev" type="button" aria-label="Voltar">←</button>
+    <button id="b-map" type="button">mapa (O)</button>
+    <button id="b-full" type="button">tela cheia (F)</button>
+    <button id="b-next" type="button" aria-label="Avançar">→</button>
+  </div>
+</nav>
+
+<script>
+(() => {
+  const world = document.getElementById('world');
+  const cover = document.getElementById('cover');
+  const where = document.getElementById('where');
+  const names = {s0:'Os mapas', s1:'A pergunta', s2:'1 · Justificação sem crença', s2b:'1 · Justificação sem crença',
+    s3:'2 · Condições de participação', s4:'3 · O sistema de crenças', s5:'4 · Marcadores sem critérios',
+    s6:'4 · Marcadores sem critérios', s7:'5 · A outra margem', s8:'Fechamento'};
+  const item = (id, pad) => ({cam:id, show:[id], pad});
+  // one step per [→] cue in the 40-min script (Roteiro para ler, 40 min)
+  const steps = [
+    {cam:'all'},
+    item('a0',1.25), item('a1',1.15), item('a2',1.6), item('a3',1.6), item('a4',1.6),
+    item('b1',1.3), item('b2',1.3), item('b3',1.4), item('b4',1.3), item('b5',1.3),
+    {cam:'s2'}, item('c1',1.2), item('c2',1.5), item('c3',1.6), item('c4',1.2), {cam:'s2b', show:['c5']},
+    {cam:'s3'}, item('d1',1.3), item('d2',1.3), item('d3',1.15), item('d4',1.4), item('d5',1.4),
+    {cam:'s4'}, item('e1',1.3), item('e2',1.4), item('e3',1.15), item('e4',1.4), item('e5',1.4),
+    {cam:'s5'}, item('f1',1.4), item('f2',1.4), item('f3',1.3), item('f4',1.3),
+    item('g1',1.1), item('g2',1.15), item('g3',1.2),
+    {cam:'s7'}, item('h1',1.5), item('h2',1.4), item('h3',1.4), item('h4',1.3), item('h5',1.5), item('h6',1.5),
+    {cam:'s8', show:['i1']}, item('i2',1.3), item('i3',1.15),
+    {cam:'all', showAll:true}
+  ];
+  const rvEls = [...document.querySelectorAll('.rv')];
+  const firstStepOf = {};
+  steps.forEach((s,k) => { const st = stationOf(s.cam); if (st && firstStepOf[st]===undefined) firstStepOf[st]=k; });
+  let i = 0, overview = false, cur = null, timer = null;
+
+  function stationOf(id){ if (id==='all') return null; const el = document.getElementById(id); return el ? el.closest('.frame').id : null; }
+  function rectOf(id){
+    if (id==='all') return {x:-200,y:-1700,w:6000,h:6500};
+    const el = document.getElementById(id);
+    let x=0,y=0,e=el;
+    while (e && e!==world){ x+=e.offsetLeft; y+=e.offsetTop; e=e.offsetParent; }
+    return {x,y,w:el.offsetWidth,h:el.offsetHeight};
+  }
+  function place(r, pad, dur){
+    const vw = innerWidth, vh = innerHeight, k = pad || 1;
+    const cx = r.x + r.w/2, cy = r.y + r.h/2;
+    const ww = Math.max(r.w*(k>1?k:1.06),10), hh = Math.max(r.h*(k>1?k:1.06),10);
+    const s = Math.min(vw/ww, vh*0.94/hh);
+    world.style.setProperty('--dur', (dur||1.1)+'s');
+    world.style.transform = `translate(${vw/2-cx*s}px,${vh/2-cy*s}px) scale(${s})`;
+  }
+  function union(a,b){ const x=Math.min(a.x,b.x), y=Math.min(a.y,b.y); return {x,y,w:Math.max(a.x+a.w,b.x+b.w)-x,h:Math.max(a.y+a.h,b.y+b.h)-y}; }
+  function fly(r, pad){
+    clearTimeout(timer);
+    const far = cur && (Math.abs((cur.x+cur.w/2)-(r.x+r.w/2)) > 1900 || Math.abs((cur.y+cur.h/2)-(r.y+r.h/2)) > 1100);
+    if (far && !matchMedia('(prefers-reduced-motion: reduce)').matches){ place(union(cur,r),1,.7); timer = setTimeout(() => place(r,pad,.9), 720); }
+    else place(r, pad, 1.1);
+    cur = r;
+  }
+  function render(animate=true){
+    world.classList.toggle('anim', animate);
+    const s = steps[i], shown = new Set(), all = overview || s.showAll;
+    for (let k=0;k<=i;k++) (steps[k].show||[]).forEach(id=>shown.add(id));
+    rvEls.forEach(el => el.classList.toggle('off', !(all || shown.has(el.id))));
+    const camId = overview ? 'all' : s.cam, r = rectOf(camId);
+    if (animate) fly(r, overview?1:s.pad); else { place(r, overview?1:s.pad); cur=r; }
+    const isAll = camId==='all';
+    document.body.classList.toggle('ov', isAll);
+    cover.style.opacity = isAll ? 1 : 0;
+    const st = stationOf(s.cam);
+    where.textContent = overview || !st ? 'Visão geral · clique numa parada' : `${names[st]}  ·  ${i}/${steps.length-1}`;
+    try{ history.replaceState(null,'','#p'+i); }catch(e){}
+  }
+  function go(n){ overview=false; i=Math.max(0,Math.min(steps.length-1,n)); render(); }
+  function next(){ if (overview){ overview=false; render(); return; } go(i+1); }
+  function prev(){ if (overview){ overview=false; render(); return; } go(i-1); }
+  function toggleMap(){ overview=!overview; render(); }
+  function full(){ try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} }
+  addEventListener('keydown', e => {
+    if (e.metaKey||e.ctrlKey||e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){ e.preventDefault(); next(); }
+    else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){ e.preventDefault(); prev(); }
+    else if (k==='o'||k==='O'||k==='Escape'){ toggleMap(); }
+    else if (k==='f'||k==='F'){ full(); }
+    else if (k==='Home'){ go(0); }
+    else if (/^[0-8]$/.test(k)){ const n=firstStepOf['s'+k]; if (n!=null) go(n); }
+  });
+  document.querySelectorAll('.frame').forEach(f => f.addEventListener('click', () => {
+    if (!document.body.classList.contains('ov')) return;
+    const n = firstStepOf[f.id]; if (n!=null) go(n);
+  }));
+  document.getElementById('b-next').onclick = next;
+  document.getElementById('b-prev').onclick = prev;
+  document.getElementById('b-map').onclick = toggleMap;
+  document.getElementById('b-full').onclick = full;
+  addEventListener('resize', () => render(false));
+  const m = /^#p(\d+)$/.exec(location.hash); if (m) i = Math.min(steps.length-1, +m[1]);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>render(false));
+  render(false);
+})();
+</script>
+</body>
+</html>
